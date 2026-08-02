@@ -6,6 +6,7 @@ export default class MockUtils {
         Mulberry32 from DeepSeek, only for testing
     */
     private static randSeeded(seed: number): number {
+        if (seed < 1.0) { seed *= 1971.173; }
         seed |= 0;
         seed = (seed + 0x6D2B79F5) | 0;
         let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
@@ -16,8 +17,7 @@ export default class MockUtils {
         let state: number = seed0 << 13;
         state ^= seed1 >> 17;
         state ^= state << 5;
-        // Converte para float entre 0 e 1
-        return ((state >>> 0) / 4294967296);
+        return state;
     }
     private static stringToSeed(str: string): number {
         let seed: number = 0;
@@ -38,13 +38,13 @@ export default class MockUtils {
     private static randInt(rand: number, min: number, max: number): number {
         return Math.floor(rand * (max - min + 1)) + min;
     }
-    static genId(): string {
+    public static genId(): string {
         const size: number = 32;
         const chars = this.NUMBERS + this.UPPERCASE + this.LOWERCASE;
         const seed = Math.random();
         return this.seedToString(seed, chars, size);
     }
-    static genUserName(id: string): string {
+    public static genUserName(id: string): string {
         let seed: number = this.stringToSeed(id);
         seed = this.combineSeeds(seed, 190191);
 
@@ -52,7 +52,7 @@ export default class MockUtils {
         const chars = this.UPPERCASE + this.LOWERCASE;
         return this.seedToString(seed, chars, size);
     }
-    static genVideoTitle(id: string): string {
+    public static genVideoTitle(id: string): string {
         let seed: number = this.stringToSeed(id);
         seed = this.combineSeeds(seed, 1621);
 
@@ -60,13 +60,13 @@ export default class MockUtils {
         const chars = this.UPPERCASE + this.LOWERCASE;
         return this.seedToString(seed, chars, size);
     }
-    static genVideoDuration(id: string): Date {
+    public static genVideoDuration(id: string): Date {
         let seed: number = this.stringToSeed(id);
         seed = this.combineSeeds(seed, -1298);
 
         return new Date(this.randInt(this.randSeeded(seed), 1, 100) * 1000000);
     }
-    static genCommentText(id: string): string {
+    public static genCommentText(id: string): string {
         let seed: number = this.stringToSeed(id);
         seed = this.combineSeeds(seed, 1557621);
 
@@ -74,7 +74,7 @@ export default class MockUtils {
         const chars = this.UPPERCASE + this.LOWERCASE;
         return this.seedToString(seed, chars, size);
     }
-    static genCommentDate(id: string): Date {
+    public static genCommentDate(id: string): Date {
         let seed: number = this.stringToSeed(id);
         seed = this.combineSeeds(seed, -1222798);
 
@@ -85,5 +85,8 @@ export default class MockUtils {
             this.randInt(this.randSeeded(seed), 1, 23),
             this.randInt(this.randSeeded(seed), 1, 59),
             this.randInt(this.randSeeded(seed), 1, 59));
+    }
+    public static async delay(ms: number): Promise<void> {
+        return new Promise((resolve) => setTimeout(resolve, ms));
     }
 }

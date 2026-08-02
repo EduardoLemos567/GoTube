@@ -1,13 +1,15 @@
-import UserDTO from "../dtos/userDTO";
+import UserDTO from "../dtos/UserDTO";
 import MockUtils from "./MockUtils";
 
 export default class UserService {
-    async getUser(id: string): Promise<UserDTO> {
+    public async getUser(id: string): Promise<UserDTO> {
         const user: UserDTO = new UserDTO(id, MockUtils.genUserName(id));
+        await MockUtils.delay(2000);
         return Promise.resolve(user);
     }
-    async getUsers(): Promise<UserDTO[]> {
+    public async getUsers(): Promise<UserDTO[]> {
         const users: UserDTO[] = [];
+        await MockUtils.delay(2000);
         return Promise.resolve(users);
     }
 }

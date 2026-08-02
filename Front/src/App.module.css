@@ -1,0 +1,19 @@
+.app {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.header_end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.content {
+  display: flex;
+}

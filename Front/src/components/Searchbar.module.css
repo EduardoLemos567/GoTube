@@ -1,0 +1,14 @@
+#searchbar {
+    border-radius: 16px;
+    color: red;
+    background-color: aliceblue;
+    padding: 4px 12px 4px 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+#searchbar>input {
+    background-color: #00000045;
+}
