@@ -1,14 +1,25 @@
 #searchbar {
     border-radius: 16px;
-    color: red;
-    background-color: aliceblue;
+    color: var(--text-main);
+    background-color: var(--bg-secondary);
     padding: 4px 12px 4px 12px;
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 12px;
 }
 
+#searchbar>button {
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#searchbar>button:hover {
+    background-color: var(--color-accent-hover);
+}
+
 #searchbar>input {
-    background-color: #00000045;
+    background-color: var(--bg-primary);
+    height: 20px;
+    color: inherit;
 }

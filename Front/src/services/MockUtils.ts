@@ -35,7 +35,7 @@ export default class MockUtils {
         }
         return result;
     }
-    private static randInt(rand: number, min: number, max: number): number {
+    public static randInt(rand: number, min: number, max: number): number {
         return Math.floor(rand * (max - min + 1)) + min;
     }
     public static genId(): string {
@@ -88,5 +88,8 @@ export default class MockUtils {
     }
     public static async delay(ms: number): Promise<void> {
         return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+    public static async randDelay(): Promise<void> {
+        return new Promise((resolve) => setTimeout(resolve, this.randInt(Math.random(), 200, 2000)));
     }
 }

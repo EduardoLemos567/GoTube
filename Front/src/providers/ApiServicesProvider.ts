@@ -1,10 +1,13 @@
 import React, { createContext, useContext } from "react";
-import UserService from "./UserService";
+import UserService from "../services/UserService";
+import VideoService from "../services/VideoService";
 
 class ApiServices {
     public readonly users: UserService;
+    public readonly videos: VideoService;
     constructor() {
         this.users = new UserService();
+        this.videos = new VideoService(this.users);
     }
 }
 

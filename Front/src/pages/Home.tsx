@@ -1,39 +1,37 @@
 import { useEffect, useState } from 'react';
 import VideoGrid from '../components/VideoGrid'
 import VideoDTO from '../dtos/VideoDTO';
-import MockUtils from '../services/MockUtils'
 import styles from './Home.module.css'
+import { useLogger } from '../providers/LoggerProvider';
+import { useApiServices } from '../providers/ApiServicesProvider';
 
 export default function Home() {
-    const [list, setList] = useState<Array<VideoDTO>>([])
+    const [videoList, setVideoList] = useState<Array<VideoDTO>>([])
+    const logger = useLogger();
+    const api = useApiServices();
 
-    async function acquireVideoList(): Promise<VideoDTO[]> {
-        const videos = []
-        for (let index = 0; index < 20; index++) {
-            const id = MockUtils.genId();
-            const video = new VideoDTO(
-                id,
-                MockUtils.genVideoTitle(id),
-                MockUtils.genVideoDuration(id),
-                MockUtils.genId()
-            );
-            videos.push(video);
-        }
-        await MockUtils.delay(2000);
+    async function acquireVideoList(): Promise<Array<VideoDTO>> {
+        const videos = await api.videos.getAllVideos();
         return videos;
     }
 
     async function acquireEffect() {
-        const videos = await acquireVideoList();
-        setList(videos);
+        try {
+            const videos = await acquireVideoList();
+            setVideoList(videos);
+        }
+        catch (error) {
+            logger.error(`failed to acquire video list error: ${error}`)
+        }
     }
 
-    useEffect(acquireEffect);
+    useEffect(() => { acquireEffect(); }, []);
 
     return (
         <>
-            <div id={styles.home}>Home</div>
-            <VideoGrid list={list} />
+            <div id={styles.home}>
+                <VideoGrid videoList={videoList} />
+            </div>
         </>
     )
 }

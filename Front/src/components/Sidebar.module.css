@@ -1,0 +1,33 @@
+#sidebar {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: sticky;
+    top: auto;
+    transition: width 0.5s ease;
+}
+
+#sidebar.closed {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#sidebar>button {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.8s;
+}
+
+#sidebar>button:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-accent-hover-text);
+}
+
+#sidebar>button.selected {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+}
